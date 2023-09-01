@@ -5,7 +5,7 @@ The diseasy coding standard closely follows the R coding standards with some cla
 We also like the Zen of Python.
 
 
-# 1) We prefer longer variable names:
+# 1) We prefer longer variable names
 Good:
 ```
 start_date <- as.Date("2020-01-01")
@@ -53,7 +53,7 @@ do_something <- function(character_variable, character_vector_variable, date_var
 ```
 
 
-# 3) Minimize nesting:
+# 3) Minimize nesting
 
 Code shoud use the minimum nesting needed.
 
