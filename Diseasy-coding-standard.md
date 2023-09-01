@@ -13,6 +13,8 @@ start_date <- as.Date("2020-01-01")
 for (row_index = seq(10)) {
     print(mtcars[row_index, ])
 }
+
+first_day_of_the_month   # Not ambiguous
 ```
 
 Bad:
@@ -22,6 +24,8 @@ sd <- as.Date("2020-01-01")
 for (i = seq(10)) {
     print(mtcars[i, ])
 }
+
+day_one    # This is not clear what it is the day one of.
 ```
 
 # 2) Validate function input with `checkmate`
