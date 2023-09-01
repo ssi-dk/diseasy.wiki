@@ -1,4 +1,4 @@
-The diseasy code standard closely follows the R code standards with some clarifications.
+The diseasy coding standard closely follows the R coding standards with some clarifications.
 
 (code should pass devtools::lint() with no issues)
 
