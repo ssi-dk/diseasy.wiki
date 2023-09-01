@@ -46,6 +46,7 @@ do_something <- function(character_variable, character_vector_variable, date_var
     stopifnot(is.character(character_variable) && length(character_variable) == 1)
     stopifnot(is.character(character_variable))
     stopifnot(inherits(date_variable, "Date"))
+    stopifnot(date_variable >= as.Date("2020-01-01"))
 
     ...
 }
