@@ -53,11 +53,11 @@ do_something <- function(character_variable, character_vector_variable, date_var
 ```
 
 
-# 3) Minimize nesting
+# 3) Minimise nesting
 
-Code shoud use the minimum nesting needed.
+Code should use the minimum nesting needed.
 
-Utilize early return and refactoring as needed to reduce nesting
+Utilise early return and re-factoring as needed to reduce nesting
 
 Good:
 ```
@@ -66,7 +66,7 @@ test_valid_date_range <- function(start_date, end_date) {
     if (end_date > as.Date("2023-12-31")) return(FALSE)
     if (end_date < start_date) return(FALSE)
 
-    return (TRUE)
+    return(TRUE)
 }
 ```
 
@@ -89,4 +89,106 @@ test_valid_date_range <- function(start_date, end_date) {
         return(FALSE)
     }
 }
+```
+
+# 4) We prefer the use of `return`
+
+Code should explicitly show what they return by use of the `return` functions.
+
+In some cases, it may be acceptable to omit the use of `return`.
+
+Good:
+```
+do_something <- function(data) {
+    
+    out <- another_function(data)
+    
+    ...
+
+    return(out)
+}
+```
+
+Acceptable:
+```
+do_something <- function(data) {
+    
+    data |>
+      another_function() |>
+      ...
+}
+```
+
+Bad:
+```
+do_something <- function(data) {
+    
+    out <- another_function(data)
+    
+    ...
+
+    out
+}
+```
+
+# 5) Tests should be specific
+
+When writing tests, tests should be grouped in smaller rather than larger sections.
+
+Each test should test one functionality.
+
+Typically, this comes up when testing R6 classes.
+
+Instead of one large test called "MyClass works", more, smaller tests for individual functionalities of MyClass should be tested.
+
+Good:
+```
+test_that("MyClass initialize works", {
+
+  # Test with defaults
+  expect_no_condition(MyClass$new())
+
+  # Test with non-defaults
+  expect_no_condition(MyClass$new(argument = TRUE))
+
+  # Test malformed inputs
+  expect_error(MyClass$new(non_existent_argument = FALSE))
+})
+
+test_that("MyClass test_function works", {
+
+  # Create new object for testing
+  m <- MyClass$new()
+
+  # Test function with defaults
+  expect_no_condition(m$test_function())
+
+  # Test malformed inputs
+  expect_error(m$test_function(non_existent_argument = FALSE))
+})
+```
+
+Bad:
+```
+test_that("MyClass works", {
+
+  # Test with defaults
+  expect_no_condition(MyClass$new())
+
+  # Test with non-defaults
+  expect_no_condition(MyClass$new(argument = TRUE))
+
+  # Test malformed inputs
+  expect_error(MyClass$new(non_existent_argument = FALSE))
+
+
+  # Create new object for testing
+  m <- MyClass$new()
+
+  # Test function with defaults
+  expect_no_condition(m$test_function())
+
+  # Test malformed inputs
+  expect_error(m$test_function(non_existent_argument = FALSE))
+})
 ```
