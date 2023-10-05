@@ -2,7 +2,7 @@ The diseasy coding standard closely follows (in large parts) the [tidyverse styl
 
 (code should pass devtools::lint() with no issues)
 
-We also like the Zen of Python.
+We also like [The Zen of Python](https://peps.python.org/pep-0020/).
 
 
 # 1) We prefer longer variable names
