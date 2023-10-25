@@ -66,9 +66,15 @@ Utilise early return and re-factoring as needed to reduce nesting
 Good:
 ```
 test_valid_date_range <- function(start_date, end_date) {
-    if (start_date < as.Date("2020-01-01")) return(FALSE)
-    if (end_date > as.Date("2023-12-31")) return(FALSE)
-    if (end_date < start_date) return(FALSE)
+    if (start_date < as.Date("2020-01-01")) {
+        return(FALSE)
+    }
+    if (end_date > as.Date("2023-12-31")) {
+        return(FALSE)
+    }
+    if (end_date < start_date) {
+        return(FALSE)
+    }
 
     return(TRUE)
 }
