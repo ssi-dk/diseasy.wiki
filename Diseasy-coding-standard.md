@@ -1,4 +1,4 @@
-The diseasy coding standard closely follows (in large parts) the [tidyverse style](style.tidyverse.org) with some clarifications / deviations.
+The diseasy coding standard closely follows (in large parts) the [tidyverse style](http://style.tidyverse.org) with some clarifications / deviations.
 
 (code should pass devtools::lint() with no issues)
 
