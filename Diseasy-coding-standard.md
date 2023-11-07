@@ -4,8 +4,15 @@ The diseasy coding standard closely follows (in large parts) the [tidyverse styl
 
 We also like [The Zen of Python](https://peps.python.org/pep-0020/).
 
+# Console width
 
-# 1) We prefer longer variable names
+Keeping a maximum line length of 80 character is an old convention from a time where widescreen monitors were much less widespread.
+In order of keeping up with the times, a lines of up to 120 characters in length is accepted.
+
+# Object names
+
+We perfer variable names to be concise yet unambiguous.
+
 Good:
 ```
 start_date <- as.Date("2020-01-01")
@@ -28,7 +35,7 @@ for (i = seq(10)) {
 day_one    # This is not clear what it is the day one of.
 ```
 
-# 2) Validate function input with `checkmate`
+# Validate function input with `checkmate`
 We prefer to validate input to functions and provide easily understood feedback to the user
 
 Good:
@@ -57,7 +64,9 @@ do_something <- function(character_variable, character_vector_variable, date_var
 ```
 
 
-# 3) Minimise nesting
+# Control flow
+
+## Nesting
 
 Code should use the minimum nesting needed.
 
@@ -101,7 +110,12 @@ test_valid_date_range <- function(start_date, end_date) {
 }
 ```
 
-# 4) We prefer the use of `return`
+## If statements
+
+The tidyverse style guide say "`&` and `|` should never be used inside of an `if` clause" as they may return vectors.
+However, as long as you make sure the final product of the `if` statement is not a vector, this is allowed.
+
+# We prefer the use of `return`
 
 Code should explicitly show what they return by use of the `return` functions.
 
@@ -141,7 +155,46 @@ do_something <- function(data) {
 }
 ```
 
-# 5) Tests should be specific
+# Pipes
+
+The `%>%` (from `magrittr`) is widely used and also allowed, but it should be considered if the use of `%>%` provides any advantage over the native `|>` pipe, introduced in R 4.1.0.
+
+## Assignment with pipes
+
+The tidyverse style guide mentions three forms of assignment.
+
+We prefer variable name and assignment on the same line with `<-`:
+```r
+# Good
+iris_long <- iris |>
+  gather(measure, value, -Species) |>
+  arrange(-value)
+
+# Acceptable
+accidentally_long_variable_name_i_made <-
+  also_long_dataset_name |>
+  filter(box_owner == "Pandora")
+
+# Bad
+iris_long |>
+  gather(measure, value, -Species) |>
+  arrange(-value) ->
+  iris_long
+```
+
+## Piping into `ggplot`
+
+When piping into `ggplot`, it makes for more readable code with additional indentation to the additional layers (added with `+`):
+
+```r
+# Allowed
+iris |>
+  filter(Species == "setosa") |>
+  ggplot(aes(x = Sepal.Width, y = Sepal.Length)) +
+    geom_point()
+```
+
+# Tests should be specific
 
 When writing tests, tests should be grouped in smaller rather than larger sections.
 
