@@ -166,6 +166,15 @@ iris |>
   tidyr::gather("measure", "value", !"Species") |>
   dplyr::arrange(-.data$value)
 
+# Better
+iris |>
+  tidyr::gather(
+    key = "measure", 
+    value = "value",
+    !"Species" 
+  ) |>
+  dplyr::arrange(-.data$value)
+
 # Bad
 iris |>
   gather(measure, value, -Species) |>
