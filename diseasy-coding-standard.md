@@ -155,6 +155,23 @@ do_something <- function(data) {
 }
 ```
 
+# Explicit is better than implicit.
+As from the Zen of Python, we prefer to be explicit.
+
+A lot of examples of R code uses inherently implicit syntax which should be avoided via the `.data$` pronoun and double quotes `"`.
+
+```r
+# Good
+iris |>
+  tidyr::gather("measure", "value", !"Species") |>
+  dplyr::arrange(-.data$value)
+
+# Bad
+iris |>
+  gather(measure, value, -Species) |>
+  arrange(value)
+```
+
 # Pipes
 
 The `%>%` (from `magrittr`) is widely used and also allowed, but it should be considered if the use of `%>%` provides any advantage over the native `|>` pipe, introduced in R 4.1.0.
