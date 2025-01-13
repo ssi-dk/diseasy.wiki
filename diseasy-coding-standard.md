@@ -176,7 +176,7 @@ accidentally_long_variable_name_i_made <-
   filter(box_owner == "Pandora")
 
 # Bad
-iris_long |>
+iris |>
   gather(measure, value, -Species) |>
   arrange(-value) ->
   iris_long
