@@ -14,10 +14,10 @@ In order of keeping up with the times, a lines of up to 120 characters in length
 We perfer variable names to be concise yet unambiguous.
 
 Good:
-```
+```r
 start_date <- as.Date("2020-01-01")
 
-for (row_index = seq(10)) {
+for (row_index = seq_len(10)) {
     print(mtcars[row_index, ])
 }
 
@@ -25,7 +25,7 @@ first_day_of_the_month   # Not ambiguous
 ```
 
 Bad:
-```
+```r
 sd <- as.Date("2020-01-01")
 
 for (i = seq(10)) {
@@ -39,7 +39,7 @@ day_one    # This is not clear what it is the day one of.
 We prefer to validate input to functions and provide easily understood feedback to the user
 
 Good:
-```
+```r
 do_something <- function(character_variable, character_vector_variable, date_variable) {
     coll <- checkmate::makeAssertCollection()
     checkmate::assert_character(character_variable, len = 1, add = coll)
@@ -52,7 +52,7 @@ do_something <- function(character_variable, character_vector_variable, date_var
 ```
 
 Bad:
-```
+```r
 do_something <- function(character_variable, character_vector_variable, date_variable) {
     stopifnot(is.character(character_variable) && length(character_variable) == 1)
     stopifnot(is.character(character_variable))
@@ -73,7 +73,7 @@ Code should use the minimum nesting needed.
 Utilise early return and re-factoring as needed to reduce nesting
 
 Good:
-```
+```r
 test_valid_date_range <- function(start_date, end_date) {
     if (start_date < as.Date("2020-01-01")) {
         return(FALSE)
@@ -91,7 +91,7 @@ test_valid_date_range <- function(start_date, end_date) {
 
 
 Bad:
-```
+```r
 test_valid_date_range <- function(start_date, end_date) {
 
     if (start_date >= as.Date("2020-01-01")) {
@@ -122,7 +122,7 @@ Code should explicitly show what they return by use of the `return` functions.
 In some cases, it may be acceptable to omit the use of `return`.
 
 Good:
-```
+```r
 do_something <- function(data) {
     
     out <- another_function(data)
@@ -134,7 +134,7 @@ do_something <- function(data) {
 ```
 
 Acceptable:
-```
+```r
 do_something <- function(data) {
     
     data |>
@@ -144,7 +144,7 @@ do_something <- function(data) {
 ```
 
 Bad:
-```
+```r
 do_something <- function(data) {
     
     out <- another_function(data)
@@ -167,18 +167,18 @@ We prefer variable name and assignment on the same line with `<-`:
 ```r
 # Good
 iris_long <- iris |>
-  gather(measure, value, -Species) |>
-  arrange(-value)
+  tidyr::gather("measure", "value", !"Species") |>
+  dplyr::arrange(-.data$value)
 
 # Acceptable
 accidentally_long_variable_name_i_made <-
   also_long_dataset_name |>
-  filter(box_owner == "Pandora")
+  dplyr::filter(.data$box_owner == "Pandora")
 
 # Bad
 iris |>
-  gather(measure, value, -Species) |>
-  arrange(-value) ->
+  tidyr::gather("measure", "value", !"Species") |>
+  dplyr::arrange(-.data$value) ->
   iris_long
 ```
 
@@ -189,7 +189,7 @@ When piping into `ggplot`, it makes for more readable code with additional inden
 ```r
 # Allowed
 iris |>
-  filter(Species == "setosa") |>
+  dplyr::filter(.data$Species == "setosa") |>
   ggplot(aes(x = Sepal.Width, y = Sepal.Length)) +
     geom_point()
 ```
@@ -205,7 +205,7 @@ Typically, this comes up when testing R6 classes.
 Instead of one large test called "MyClass works", more, smaller tests for individual functionalities of MyClass should be tested.
 
 Good:
-```
+```r
 test_that("MyClass initialize works", {
 
   # Test with defaults
@@ -232,7 +232,7 @@ test_that("MyClass test_function works", {
 ```
 
 Bad:
-```
+```r
 test_that("MyClass works", {
 
   # Test with defaults
